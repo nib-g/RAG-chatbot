@@ -23,7 +23,7 @@ de är inte en oberoende garanti för korrekthet. Granska svar och citat mot
 PDF:en. Varje fråga behandlas separat, utan tidigare samtal (chat history) som kontext.
 
 Se [arkitektur, designval och evaluering](./ARKITEKTUR_OCH_EVALUERING.md)
-för tre diagram, motiveringar och resultat från genomförda jämförelser.
+för fyra diagram, motiveringar och resultat från genomförda jämförelser.
 
 ## Teknik
 
