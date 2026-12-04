@@ -26,7 +26,7 @@ class Reader:
 
 
 def test_requirements_isolation_reuse_and_changed_pdf(tmp_path):
-    pdf = tmp_path / "FR_NFR_Dataset2.pdf"
+    pdf = tmp_path / "dataset.pdf"
     pdf.write_bytes(b"first version")
     legacy = tmp_path / "chroma_db"
     legacy.mkdir()
@@ -48,7 +48,7 @@ def test_requirements_isolation_reuse_and_changed_pdf(tmp_path):
 
 
 def test_retry_incomplete_index_without_duplicates(tmp_path):
-    pdf = tmp_path / "FR_NFR_Dataset2.pdf"
+    pdf = tmp_path / "dataset.pdf"
     pdf.write_bytes(b"requirements")
     add_documents = Chroma.add_documents
 

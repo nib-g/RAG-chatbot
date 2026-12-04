@@ -46,14 +46,14 @@ def test_example_and_free_text_show_sources_progress_and_preserve_session_histor
                 "citations": [
                     {
                         "citation_number": 1,
-                        "source": "FR_NFR_Dataset2.pdf",
+                        "source": "dataset.pdf",
                         "page": 2,
                         "supporting_quote": "Maximum response time\nis 2 seconds.",
                         "text": "Maximum response time is 2 seconds. Context.",
                     },
                     {
                         "citation_number": 2,
-                        "source": "FR_NFR_Dataset2.pdf",
+                        "source": "dataset.pdf",
                         "page": 3,
                         "supporting_quote": "Another relevant requirement.",
                         "text": "Another relevant requirement. Context.",
@@ -61,7 +61,7 @@ def test_example_and_free_text_show_sources_progress_and_preserve_session_histor
                     {
                         # Överlappande citat ur samma utdrag ska slås ihop till det kortare citatet.
                         "citation_number": 1,
-                        "source": "FR_NFR_Dataset2.pdf",
+                        "source": "dataset.pdf",
                         "page": 2,
                         "supporting_quote": "Maximum response time is 2 seconds. Context.",
                         "text": "Maximum response time is 2 seconds. Context.",
@@ -149,7 +149,7 @@ def test_abstention_explains_reason_and_distinguishes_retrieved_sources(monkeypa
                 "citations": [],
                 "retrieved": [{
                     "citation_number": 3,
-                    "source": "FR_NFR_Dataset2.pdf",
+                    "source": "dataset.pdf",
                     "page": 7,
                     "text": "An excerpt that may not be relevant.",
                 }],
