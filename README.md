@@ -22,6 +22,9 @@ Kontrollerna använder bland annat samma språkmodell som genererar svaret;
 de är inte en oberoende garanti för korrekthet. Granska svar och citat mot
 PDF:en. Varje fråga behandlas separat, utan tidigare samtal (chat history) som kontext.
 
+Se [arkitektur, designval och evaluering](./ARKITEKTUR_OCH_EVALUERING.md)
+för tre diagram, motiveringar och resultat från genomförda jämförelser.
+
 ## Teknik
 
 | Del | Teknik |
@@ -108,8 +111,10 @@ python -m pytest .\test_rag_chat.py .\test_rag_datasets.py .\test_rag_streamlit.
 ```
 
 Testerna simulerar bland annat modellsvar och visar därför inte i sig hur
-väl en verklig modell besvarar frågor om en viss PDF. Utvärderingsverktygen
+väl en verklig modell besvarar frågor om en viss PDF. Evalueringsverktygen
 ger möjlighet att undersöka sökning, svar och källhänvisningar separat.
+En tidigare jämförelse mellan hybridsökning och enbart vektorsökning samt
+en jämförelse av chunkning beskrivs i arkitektur- och evalueringsdokumentet.
 
 ## Kodstruktur
 
@@ -119,11 +124,11 @@ ger möjlighet att undersöka sökning, svar och källhänvisningar separat.
 | `rag_chat.py` | Sökning, svarsgenerering och källkontroller |
 | `rag_datasets.py` | PDF-inställning, textuppdelning och indexering |
 | `rag_web.py` | Alternativ lokal webbserver |
-| `rag_evaluate.py` | Utvärdering av chattsvar |
-| `retrieval_eval.py` | Utvärdering av sökresultat |
+| `rag_evaluate.py` | Evaluering av chattsvar |
+| `retrieval_eval.py` | Evaluering av sökresultat |
 | `chunking_eval.py`, `chunking.py` | Verktyg för textuppdelning |
 | `blindtest_generate.py` | Generering av separat testunderlag |
-| `test_*.py` | Automatiserade tester och verktyg för utvärdering |
+| `test_*.py` | Automatiserade tester och verktyg för evaluering |
 
 ## Källa och rättigheter
 
