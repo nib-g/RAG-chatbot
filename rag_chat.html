@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lokal RAG-chatt</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #17212b; }
+    h1 { margin-bottom: .3rem; }
+    .note { color: #4a5663; }
+    #messages { display: grid; gap: 1rem; margin: 1.5rem 0; }
+    .message { border: 1px solid #ccd5de; border-radius: .5rem; padding: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .question { background: #eaf3ff; }
+    .abstained { background: #fff4d5; }
+    .error { background: #ffe8e8; }
+    details { margin-top: .8rem; }
+    summary { cursor: pointer; }
+    textarea { box-sizing: border-box; width: 100%; min-height: 5rem; font: inherit; padding: .6rem; }
+    button { font: inherit; padding: .5rem 1rem; margin-top: .5rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Lokal RAG-chatt</h1>
+  <p class="note">Varje fråga behandlas separat utan chattminne. Källor är modellens valda textutdrag, inte en garanti för att svaret är korrekt.</p>
+  <div id="messages" aria-live="polite"></div>
+  <form id="form">
+    <label for="question">Fråga om dokumentet</label>
+    <textarea id="question" maxlength="4000" required></textarea>
+    <button id="submit" type="submit">Skicka</button>
+  </form>
+  <script>
+    const form = document.getElementById("form"), input = document.getElementById("question");
+    const messages = document.getElementById("messages"), button = document.getElementById("submit");
+    function addMessage(text, kind) {
+      const box = document.createElement("section");
+      box.className = "message " + kind;
+      box.textContent = text;
+      messages.appendChild(box);
+      return box;
+    }
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const question = input.value.trim();
+      if (!question) return;
+      addMessage("Du: " + question, "question");
+      input.value = "";
+      button.disabled = true;
+      const box = addMessage("Söker och genererar svar …", "");
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST", headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({question})
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Serverfel");
+        box.textContent = (result.abstained ? "Inget svar: " : "Svar: ") + result.answer;
+        if (result.abstained) box.classList.add("abstained");
+        const details = document.createElement("details");
+        const title = document.createElement("summary");
+        title.textContent = result.abstained ? "Visa hämtade utdrag (inte nödvändigtvis relevanta)" : "Visa angivna källor";
+        details.appendChild(title);
+        const sources = result.abstained ? result.retrieved : result.citations;
+        sources.forEach((source) => {
+          const item = document.createElement("p");
+          item.textContent = "[" + source.citation_number + "] " + source.source + ", PDF-sida " + source.page
+            + (source.supporting_quote ? "\nCitat: " + source.supporting_quote : "") + "\n" + source.text;
+          details.appendChild(item);
+        });
+        box.appendChild(details);
+      } catch (error) {
+        box.classList.add("error");
+        box.textContent = "Fel: " + error.message;
+      } finally {
+        button.disabled = false;
+        input.focus();
+      }
+    });
+  </script>
+</body>
+</html>
